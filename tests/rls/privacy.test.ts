@@ -113,6 +113,26 @@ describe("discovery and profiles", () => {
   });
 });
 
+describe("reports", () => {
+  it("lets attendees report, and only the reporter and event admins read it", async () => {
+    await as(db, kofi, () =>
+      db.query("insert into public.reports (reporter_id, event_id, target_user_id, reason) values ($1, $2, $3, 'spam')", [kofi, eventId, ama]),
+    );
+    expect(await as(db, kofi, () => rows(db, "select id from public.reports"))).toHaveLength(1);
+    expect(await as(db, owner, () => rows(db, "select id from public.reports"))).toHaveLength(1);
+    expect(await as(db, ama, () => rows(db, "select id from public.reports"))).toHaveLength(0);
+    expect(await as(db, mc, () => rows(db, "select id from public.reports"))).toHaveLength(0);
+  });
+
+  it("does not let anyone file a report in someone else's name", async () => {
+    await expect(
+      as(db, kofi, () =>
+        db.query("insert into public.reports (reporter_id, event_id, target_user_id, reason) values ($1, $2, $3, 'spam')", [ama, eventId, hidden]),
+      ),
+    ).rejects.toThrow();
+  });
+});
+
 describe("polls", () => {
   let pollId: string, yes: string, no: string;
 
