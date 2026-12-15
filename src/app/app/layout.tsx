@@ -13,7 +13,22 @@ export default function AppLayout({ children }: LayoutProps<"/app">) {
           <button className="text-sm text-ink-muted hover:text-ink">Sign out</button>
         </form>
       </header>
-      <main className="mx-auto w-full max-w-md flex-1 px-5 py-6">{children}</main>
+      <main className="mx-auto w-full max-w-md flex-1 px-5 py-6 pb-24">{children}</main>
+      <nav
+        aria-label="App"
+        className="fixed inset-x-0 bottom-0 grid grid-cols-4 border-t border-line bg-raised text-center text-xs text-ink-muted"
+      >
+        {[
+          ["/app", "Events"],
+          ["/app/inbox", "Inbox"],
+          ["/app/connections", "Connections"],
+          ["/app/me", "Profile"],
+        ].map(([href, label]) => (
+          <Link key={href} href={href} className="py-3.5 hover:text-ink">
+            {label}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }
