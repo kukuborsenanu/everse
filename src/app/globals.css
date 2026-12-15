@@ -1,26 +1,107 @@
 @import "tailwindcss";
+@import "../design-system/tokens.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Tailwind theme mapping. All values come from the design tokens in
+ * src/design-system/tokens.css so every surface shares one source of truth.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--ev-bg-canvas);
+  --color-raised: var(--ev-bg-raised);
+  --color-surface: var(--ev-bg-surface);
+  --color-line: var(--ev-line-subtle);
+  --color-ink: var(--ev-text-primary);
+  --color-ink-muted: var(--ev-text-secondary);
+  --color-accent: var(--ev-accent-primary);
+  --color-accent-text: var(--ev-accent-text);
+  --color-live: var(--ev-signal-live);
+  --color-special: var(--ev-signal-special);
+  --color-success: var(--ev-state-success);
+  --color-warning: var(--ev-state-warning);
+  --color-danger: var(--ev-state-danger);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-orbitron);
+  --font-mono: var(--font-jetbrains-mono);
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  --ease-signal: var(--ev-ease-signal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ev-bg-canvas);
+  color: var(--ev-text-primary);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ev-accent-primary) 45%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ev-accent-text);
+  outline-offset: 2px;
+}
+
+/* Signature chamfered corner used on key panels and primary buttons. */
+.chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--ev-chamfer)) 0,
+    100% var(--ev-chamfer),
+    100% 100%,
+    var(--ev-chamfer) 100%,
+    0 calc(100% - var(--ev-chamfer))
+  );
+}
+
+/* Faint coordinate grid used as a background motif. */
+.signal-grid {
+  background-image:
+    linear-gradient(var(--ev-line-subtle) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ev-line-subtle) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: -1px -1px;
+}
+
+/* Let the grid dissolve instead of ending on a hard edge. */
+.fade-bottom {
+  mask-image: linear-gradient(to bottom, #000 65%, transparent);
+}
+
+/* Glow is reserved for live or interactive things. */
+.glow-live {
+  box-shadow: 0 0 0 1px var(--ev-signal-live), 0 0 24px -4px var(--ev-signal-live);
+}
+
+@keyframes ev-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: ev-pulse 1.8s var(--ev-ease-signal) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

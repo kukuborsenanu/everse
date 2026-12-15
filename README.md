@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Everse (experimental)
 
-## Getting Started
+The live layer behind physical events: attendees join by QR, discover each
+other, take part in live activities, and can step into the Spotlight on the
+venue screen, always with their consent.
 
-First, run the development server:
+This repository holds the **17 January 2027 pilot** build. The full plan lives
+in the project's plan document; decisions that shape the code are in `docs/`.
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components) + TypeScript, Tailwind CSS v4 on
+  our own design tokens (`src/design-system/`)
+- Supabase: Postgres with row-level security, Auth (email code + Google),
+  Realtime (private channels), Storage
+- Vitest for unit tests and in-process Postgres (PGlite) for privacy tests
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local   # fill in Supabase URL and publishable key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Database setup and the Supabase settings the pilot needs are in
+[docs/supabase-setup.md](docs/supabase-setup.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Local development server |
+| `npm run build` | Production build |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+| `npm test` | Unit tests and database privacy tests |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+brand/        logo (empty until chosen), temporary placeholders, usage rules
+design/       references, explorations, screenshots (not shipped)
+docs/         setup guides and decisions
+src/app/      routes: (marketing), (auth), app (attendee), console, e/[code] (QR landing)
+src/features/ domain logic per feature (events, profiles, …)
+src/components/ ui primitives + per-surface components
+src/design-system/ tokens and fonts
+src/lib/      Supabase clients, env, security helpers
+supabase/     SQL migrations (schema + RLS)
+tests/        unit and RLS tests
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Brand note
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+"Everse" is a working name. The wordmark in the UI is a **temporary**
+placeholder (see `brand/temporary/README.md`).

@@ -1,0 +1,36 @@
+/*
+ * Everse design tokens (v0, pilot).
+ * Source: plan doc, "Design system and visual language".
+ * Provisional palette "Electric Technology", refined for contrast:
+ *   - accent.text #5B86FF is used for blue text on dark, because cobalt
+ *     #245BFF on #080B14 is about 3.8:1 (below 4.5:1 for body text).
+ */
+:root {
+  /* Surfaces, darkest to lightest */
+  --ev-bg-canvas: #080b14;
+  --ev-bg-raised: #0e1322;
+  --ev-bg-surface: #111827;
+  --ev-line-subtle: #1f2a40;
+
+  /* Text */
+  --ev-text-primary: #f5f7ff;
+  --ev-text-secondary: #a3adc8;
+
+  /* Brand and signals */
+  --ev-accent-primary: #245bff; /* buttons, focus, key UI */
+  --ev-accent-text: #5b86ff; /* blue text and links on dark */
+  --ev-signal-live: #00d9ff; /* live states only */
+  --ev-signal-special: #8b5cf6; /* Spotlight and rare moments only */
+
+  /* States */
+  --ev-state-success: #2ed3a0;
+  --ev-state-warning: #ffb547;
+  --ev-state-danger: #ff4d6a;
+
+  /* Shape and motion */
+  --ev-chamfer: 10px;
+  --ev-ease-signal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ev-duration-micro: 160ms;
+  --ev-duration-panel: 400ms;
+  --ev-duration-stage: 1200ms;
+}
